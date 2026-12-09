@@ -7,7 +7,6 @@ import java.util.Locale;
 
 
 public class Room_Reservation_System {
-
     static Scanner input = new Scanner(System.in);
 
     static ArrayList<String> reservationHistory = new ArrayList<>();
@@ -28,53 +27,59 @@ public class Room_Reservation_System {
             System.out.println("\n================================");
             System.out.println("     <3 CUPID'S NEST LOVE INN <3");
             System.out.println("================================");
+            System.out.println("ROOM NUMBERS - Choose a room to reserve:");
+            System.out.println("101. Cozy Heart Room");
+            System.out.println("102. Rose Petal Room");
+            System.out.println("103. Starlight Room");
+            System.out.println("201. Honeymoon Suite");
+            System.out.println("202. Midnight Jacuzzi Suite");
+            System.out.println("203. Royal Romance Suite");
+            System.out.println("--------------------------------");
             System.out.println("1. View All Rooms");
-            System.out.println("2. Reserve a Room");
-            System.out.println("3. Check Out a Room");
-            System.out.println("4. View Available Rooms");
-            System.out.println("5. Search Rooms");
-            System.out.println("6. Reservation History");
-            System.out.println("7. Exit");
+            System.out.println("2. View Available Rooms");
+            System.out.println("3. Search Rooms");
+            System.out.println("4. Reservation History");
+            System.out.println("5. Check Out a Room");
+            System.out.println("0. Exit");
             System.out.println("================================");
 
-            int choice = readNumber("Choose an option: ");
+            int choice = readNumber("Choose a room number or menu option: ");
 
-            switch (choice) {
+            if (choice == 0) {
+                System.out.println("\nThank you for visiting Cupid's Nest!");
+                System.out.println("Come back soon! <3");
+                input.close();
+                return;
+            }
 
-                case 1:
-                    showRooms();
-                    break;
+            // Selecting a room number starts the reservation process.
+            if (findRoom(choice) != null) {
+                reserveRoom(choice);
+            } else {
+                switch (choice) {
+                    case 1:
+                        showRooms();
+                        break;
 
-                case 2:
-                    reserveRoom();
-                    break;
+                    case 2:
+                        showAvailableRooms();
+                        break;
 
-                case 3:
-                    checkOutRoom();
-                    break;
+                    case 3:
+                        searchRooms();
+                        break;
 
-                case 4:
-                    showAvailableRooms();
-                    break;
+                    case 4:
+                        showHistory();
+                        break;
 
-                case 5:
-                    searchRooms();
-                    break;
+                    case 5:
+                        checkOutRoom();
+                        break;
 
-                case 6:
-                    showHistory();
-                    break;
-
-                case 7:
-                    System.out.println(
-                        "\nThank you for visiting Cupid's Nest!"
-                    );
-                    System.out.println("Come back soon! <3");
-                    input.close();
-                    return;
-
-                default:
-                    System.out.println("Invalid menu number.");
+                    default:
+                        System.out.println("Invalid choice. Please enter a room number (101-203), 1-5, or 0 to exit.");
+                }
             }
         }
     }
@@ -109,11 +114,7 @@ public class Room_Reservation_System {
     }
 
  
-    static void reserveRoom() {
-
-        showAvailableRooms();
-
-        int number = readNumber("\nEnter room number: ");
+    static void reserveRoom(int number) {
 
         Room room = findRoom(number);
 
@@ -680,8 +681,7 @@ class DeluxeRoom extends Room {
             + getName()
             + " | PHP " + Room_Reservation_System.money(getRate())
             + "/night | Capacity: " + getCapacity()
-            + " | Status: " + getStatus()
-            + " | Includes: " + getExtraName()
+            + " | Status: " + getStatus() + " | Includes: " + getExtraName()
         );
     }
 }
